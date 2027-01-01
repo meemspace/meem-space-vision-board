@@ -23,7 +23,7 @@ export function Hero() {
           <div className="sheet relative -rotate-2 p-4 pb-16">
             <span className="tape -top-3 left-8 -rotate-6" aria-hidden />
             <Photo name="hero" ratio="4/5" alt="Vision board tại MeeM Space" slot="Ảnh thật của một Vision Board" />
-            <p className="hand absolute bottom-4 left-6 text-3xl text-wine">dear 2027,</p>
+            <p className="hand absolute bottom-4 left-6 text-3xl text-wine">Dear 2027,</p>
           </div>
           <Ribbon className="absolute -top-8 -right-2 w-24 rotate-12 text-wine" />
           <p className="sheet hand absolute -bottom-8 -right-1 rotate-3 bg-blush! px-5 py-3 text-2xl text-wine">slow down &amp; dream</p>
@@ -85,7 +85,7 @@ export function Experience() {
           <H2>Không chỉ là một buổi workshop, mà là một khoảng thời gian dành riêng cho chính bạn.</H2>
           <div className="sheet torn mt-8 -rotate-1 p-7">
             <p className="text-sm">Mỗi người tham gia nhận được</p>
-            <p className="hand mt-2 text-3xl leading-tight text-wine">01 decorative vision board<br />01 My 2027 Manifest</p>
+            <p className="hand mt-2 text-3xl leading-tight text-wine">01 Decorative vision board<br />01 My 2027 Manifest</p>
           </div>
         </div>
         <ol>

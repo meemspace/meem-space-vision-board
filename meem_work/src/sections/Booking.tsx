@@ -83,7 +83,6 @@ export default function BookingFlow({ form, setForm }: { form: Form; setForm: (f
           <Wrap>
             <H2>Chọn khung giờ phù hợp</H2>
             <p className="mt-3 max-w-2xl">Mỗi ngày 6 khung giờ, mỗi khung 90 phút, tối đa 6 người.</p>
-            {IS_DEMO && <p className="mt-4 inline-block border-l-4 border-sage bg-beige/70 px-4 py-2 text-sm"><strong>Dữ liệu minh họa.</strong> Tình trạng chỗ bên dưới chưa phải số chỗ thực tế.</p>}
 
             <div className="mt-8 grid gap-8 md:grid-cols-[14rem_1fr]">
               <div>
@@ -235,7 +234,7 @@ export default function BookingFlow({ form, setForm }: { form: Form; setForm: (f
               </dl>
               <button type="button" className="btn btn-line mt-4" onClick={() => copy('acc', BANK.account)}>{copied === 'acc' ? 'Đã sao chép' : 'Sao chép số tài khoản'}</button>
               {copied === 'fail' && <p className="mt-2 text-sm">Không sao chép được. Bạn nhấn giữ vào nội dung để sao chép nhé.</p>}
-              <p className="mt-6">Nội dung chuyển khoản: <strong>[Mã đăng ký] – {validPhone(form.phone) ? normalizePhone(form.phone) : '[Số điện thoại]'}</strong></p>
+              <p className="mt-6">Nội dung chuyển khoản: <strong>[Tên đăng ký] – {validPhone(form.phone) ? normalizePhone(form.phone) : '[Số điện thoại]'}</strong></p>
               <p className="text-xs">[Mã đăng ký] là ký hiệu tạm; mã thật sẽ do hệ thống đặt chỗ tạo ở giai đoạn 2.</p>
               <div className="mt-6 text-sm"><Money /></div>
             </div>
