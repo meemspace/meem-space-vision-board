@@ -1,3 +1,14 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { ADDRESS, BANK, DATES, PACKAGES, SESSIONS, type PackageId } from '../data/content'
+import {
+  CAPACITY,
+  HOLD_MINUTES,
+  normalizePhone,
+  remaining,
+  totals,
+  validPhone,
+  vnd,
+  type Booking,
 } from '../lib/booking'
 import { getBookings, submitBooking, type SubmitResult } from '../lib/bookingService'
 import { H2, Photo, Wrap } from '../components/ui'
@@ -47,7 +58,7 @@ export default function BookingFlow({
   const [now, setNow] = useState(Date.now())
   const [copied, setCopied] = useState('')
   const panel = useRef<HTMLDivElement>(null)
-  
+
   async function refreshBookings() {
     setBookingsLoading(true)
     setBookingsError('')
@@ -64,7 +75,7 @@ export default function BookingFlow({
       setBookingsLoading(false)
     }
   }
-  
+
   useEffect(() => {
     void refreshBookings()
   }, [])
@@ -199,7 +210,6 @@ export default function BookingFlow({
     `Trạng thái: ${bookingResult?.status ?? 'Chờ thanh toán'}`,
   ].join('\n')
 
-  
   async function copy(key: string, value: string) {
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable')
@@ -223,7 +233,7 @@ export default function BookingFlow({
       )}
     </dl>
   )
-  
+
   return (
     <>
       <form noValidate onSubmit={review}>
@@ -244,6 +254,11 @@ export default function BookingFlow({
                 </div>
                 <p className="mt-2 text-xs">Tối đa 6 người mỗi lượt đăng ký.</p>
               </div>
+
+              <div id="f-session">
+                <fieldset>
+                  <legend className="font-semibold">Ngày workshop</legend>
+                  <div className="mt-2 grid grid-cols-3 gap-2">
                     {DATES.map((item) => (
                       <label key={item.id} className={`cursor-pointer border px-2 py-3 text-center has-focus-visible:outline-2 ${form.date === item.id ? 'border-wine bg-wine text-ivory' : 'border-wine/30 bg-white'}`}>
                         <input type="radio" name="date" className="sr-only" checked={form.date === item.id} onChange={() => { setNotice(''); patch({ date: item.id, session: null }) }} />
@@ -278,6 +293,7 @@ export default function BookingFlow({
                         </label>
                       )
                     })}
+                  </div>
                 </fieldset>
                 <p role="status" className="mt-2 text-sm font-semibold text-wine">{notice}</p>
                 <Err id="e-session" msg={errors.session} />
@@ -316,7 +332,7 @@ export default function BookingFlow({
                             <input type="radio" name={`pkg-${index}`} className="sr-only" checked={selectedPackage === item.id} onChange={() => patch({ packages: form.packages.map((value, packageIndex) => packageIndex === index ? item.id : value) })} />
                             <span className="block font-semibold">{item.size}</span>{vnd(item.price)}
                           </label>
-                                             ))}
+                        ))}
                       </div>
                     </fieldset>
                   ))}
@@ -337,7 +353,7 @@ export default function BookingFlow({
           </Wrap>
         </section>
       </form>
-  
+
       <section id="payment" className="paper py-20 sm:py-28">
         <Wrap>
           <H2>Hoàn tất đăng ký</H2>
@@ -389,7 +405,7 @@ export default function BookingFlow({
               </div>
             )}
           </div>
-          
+
           {step === 'done' && bookingResult && (
             <div className="mt-8 grid items-start gap-8 md:grid-cols-[20rem_1fr]">
               <div className="sheet mx-auto w-full max-w-80 p-4">
