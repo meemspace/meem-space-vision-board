@@ -400,7 +400,7 @@ export default function BookingFlow({
                 {copied === 'fail' && <p className="mt-2 text-sm">Không sao chép được tự động. Bạn có thể chọn và sao chép nội dung hiển thị.</p>}
                 <div className="mt-5 border-t border-wine/20 pt-4 text-sm">
                   <p>Nhắc thanh toán: <strong className="text-xl tabular-nums text-wine">{String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:{String(secondsLeft % 60).padStart(2, '0')}</strong></p>
-                  <p className="mt-1">Đây chỉ là đồng hồ nhắc thanh toán. Hết thời gian không làm booking tự hủy và không giải phóng chỗ. Chỗ chỉ được giải phóng khi MeeM Space cập nhật trạng thái thành “Đã hủy”.</p>
+                  <p className="mt-1"></p>
                 </div>
               </div>
             )}
@@ -420,7 +420,7 @@ export default function BookingFlow({
                 <button type="button" className="btn btn-line mt-4" onClick={() => void copy('acc', BANK.account)}>{copied === 'acc' ? 'Đã sao chép' : 'Sao chép số tài khoản'}</button>
                 {copied === 'fail' && <p className="mt-2 text-sm">Không sao chép được. Bạn nhấn giữ vào nội dung để sao chép nhé.</p>}
                 <p className="mt-6">Nội dung chuyển khoản: <strong>{bookingResult.code} – {normalizePhone(form.phone)}</strong></p>
-                <p className="mt-2 text-sm">Vui lòng chuyển đúng số tiền đặt cọc hiển thị phía trên. Sau khi chuyển khoản, gửi ảnh xác nhận qua Instagram DM để MeeM Space kiểm tra thủ công.</p>
+                <p className="mt-2 text-sm">Vui lòng chuyển đúng số tiền đặt cọc hiển thị phía trên. Sau khi chuyển khoản thành công, Team MeeM sẽ gửi xác nhận Đăng ký thành công qua Zalo của bạn nên bạn để ý Zalo giúp MeeM nha.</p>
               </div>
             </div>
           )}
